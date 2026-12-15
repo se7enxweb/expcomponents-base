@@ -84,6 +84,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursive1()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         ezcBaseFile::removeRecursive( $this->tempDir . '/dir1' );
         self::assertEquals( 12, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
@@ -93,6 +94,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursive2()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         try
         {
@@ -107,6 +109,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursive3()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         try
         {
@@ -121,6 +124,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursive4()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         try
         {
@@ -135,6 +139,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursive5()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         try
         {
@@ -156,6 +161,7 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
 
     public function testRecursiveNotWritableParent()
     {
+        $this->skipIfRoot();
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
         try
         {
@@ -166,6 +172,18 @@ class ezcBaseFileRemoveRecursiveTest extends ezcTestCase
             self::assertEquals( "The file '{$this->tempDir}/dir7' can not be opened for writing.", $e->getMessage() );
         }
         self::assertEquals( 15, count( ezcBaseFile::findRecursive( $this->tempDir ) ) );
+    }
+
+    /**
+     * Skips the test when it runs as root, who can read and write files whose
+     * permissions the test removed, so the expected failure never happens.
+     */
+    private function skipIfRoot()
+    {
+        if ( function_exists( 'posix_geteuid' ) && posix_geteuid() === 0 )
+        {
+            $this->markTestSkipped( 'Running as root: file permissions are not enforced for root.' );
+        }
     }
 
     public static function suite()

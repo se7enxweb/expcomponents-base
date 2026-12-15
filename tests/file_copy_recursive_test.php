@@ -216,6 +216,7 @@ class ezcBaseFileCopyRecursiveTest extends ezcTestCase
 
     public function testRecursiveCopyFailureNotReadable()
     {
+        $this->skipIfRoot();
         ezcBaseFile::copyRecursive(
             $this->tempDir . '/dir5',
             $this->tempDir . '/dest'
@@ -245,6 +246,18 @@ class ezcBaseFileCopyRecursiveTest extends ezcTestCase
         }
 
         $this->fail( 'Expected ezcBaseFilePermissionException.' );
+    }
+
+    /**
+     * Skips the test when it runs as root, who can read and write files whose
+     * permissions the test removed, so the expected failure never happens.
+     */
+    private function skipIfRoot()
+    {
+        if ( function_exists( 'posix_geteuid' ) && posix_geteuid() === 0 )
+        {
+            $this->markTestSkipped( 'Running as root: file permissions are not enforced for root.' );
+        }
     }
 
     public static function suite()
