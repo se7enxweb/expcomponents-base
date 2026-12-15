@@ -44,6 +44,11 @@ The component runs on PHP 8.6 and is tested on PHP 7.4 to 8.6.
 - Every file in `src/` and `tests/` passes `php -l` on PHP 7.4, 8.0 and 8.6.
 - The code was searched for the language changes of PHP 8.5 and 8.6 (see below).
 - The repository configures no static analysis, so none was run.
+- The seven file system tests that expect an unreadable or unwritable file
+  skip when the suite runs as root, with the message "Running as root: file
+  permissions are not enforced for root." Root can read and write such files,
+  so the expected failure cannot happen. Run as an ordinary user, as in CI,
+  they run and pass.
 
 ### What changed
 
@@ -71,8 +76,6 @@ with `#[ReturnTypeWillChange]` and uses explicit nullable types.
   properties at run time, or overrides an interface method without
   `#[ReturnTypeWillChange]` or a return type, raises its own deprecation.
 - Behaviour of PHP extensions (posix, iconv, file system functions) can differ between builds and platforms.
-- File system tests depend on the user running them: run as root, the tests
-  that expect an unreadable or unwritable file fail, on every PHP version.
 - Third-party packages your project installs next to this one.
 
 ### How to find them

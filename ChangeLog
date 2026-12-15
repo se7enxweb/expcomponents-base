@@ -1,3 +1,14 @@
+1.9.8 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: The seven file permission tests of ezcBaseFileCopyRecursiveTest and
+  ezcBaseFileRemoveRecursiveTest skip with a clear message when the suite runs
+  as root, instead of failing. Root can read and write files whose
+  permissions the tests removed, so the expected failure cannot happen. Run
+  as an ordinary user they run as before. Tests only.
+- Updated: README.md no longer lists the root test failures under "Where
+  problems could still come up".
+
 1.9.7 - Tuesday 15 December 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
